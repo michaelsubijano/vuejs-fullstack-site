@@ -30,7 +30,8 @@ createApp(App)
       { path: '/products', component: ProductsPage },
       { path: '/products/:productId', component: ProductDetailPage },
       { path: '/cart', component: ShoppingCartPage },
-      { path: '/:pathMatch(.*)*', component: NotFoundPage }
+      { path: '/:pathMatch(.*)*', component: NotFoundPage },
+      { path: '/', redirect: '/products' }
     ]
   }))
   .mount('#app')
