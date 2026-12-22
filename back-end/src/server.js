@@ -2,15 +2,16 @@ import express from 'express';
 import { MongoClient } from 'mongodb';
 import path from 'path';
 
-const app = express();
-app.use(express.json());
-app.use('/images', express.static(path.join(__dirname, '../assets')));
-
 async function startServer() {
   const url = 'mongodb+srv://michaelsubijano_db_user:CN23Jzb8Ex1cYPLb@cluster0.84xpkci.mongodb.net/';
   const client = new MongoClient(url);
   await client.connect();
   const db = client.db('fsv-db');
+  
+  const app = express();
+  app.use(express.json());
+
+  app.use('/images', express.static(path.join(import.meta.dirname, '../assets')));
 
   app.get('/api/products', async (req, res) => {
     const products = await db.collection('products').find({}).toArray();
