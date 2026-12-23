@@ -3,7 +3,7 @@ import { MongoClient } from 'mongodb';
 import path from 'path';
 
 async function startServer() {
-  const url = 'mongodb+srv://michaelsubijano_db_user:CN23Jzb8Ex1cYPLb@cluster0.84xpkci.mongodb.net/';
+  const url = process.env.MONGODB_URI;
   const client = new MongoClient(url);
   await client.connect();
   const db = client.db('fsv-db');

@@ -88,7 +88,7 @@ export default {
       const auth = getAuth();
 
       const actionCodeSettings = {
-        url: `http://localhost:8080/products/${this.$route.params.productId}`,
+        url: `${process.env.VUE_APP_FIREBASE_AUTH_REDIRECT_URL}/products/${this.$route.params.productId}`,
         handleCodeInApp: true,
       };
 
